@@ -1,0 +1,299 @@
+/* style.css - Стилизация игры со сбором сена касанием */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', 'Courier New', monospace;
+    background: linear-gradient(145deg, #0a2a0a 0%, #163a16 100%);
+    min-height: 100vh;
+    padding: 15px;
+}
+
+.game-wrapper {
+    max-width: 1500px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #2a4d1f, #1d3a16);
+    border-radius: 2rem;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.6), inset 0 1px 3px rgba(255,255,255,0.1);
+    overflow: hidden;
+    padding: 20px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #1f2f1a;
+    padding: 0.8rem 1.8rem;
+    border-radius: 3rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #f7e875;
+    text-shadow: 2px 2px 0 #5a3a1a;
+}
+
+.game-nav {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.game-nav a {
+    color: #f3e2a4;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    background: #3f6032;
+    transition: 0.2s;
+}
+
+.game-nav a:hover {
+    background: #e0a82b;
+    color: #1a2e0a;
+    transform: translateY(-2px);
+}
+
+.game-content {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #7dae68;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 0 3px #dbb44b;
+}
+
+.stats-overlay {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(10px);
+    padding: 0.7rem 1.5rem;
+    border-radius: 3rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #ffefb9;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.stat-icon {
+    font-size: 1.3rem;
+}
+
+.shop-panel {
+    background: #1f3619;
+    border-radius: 1.5rem;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #c9a44b;
+}
+
+.shop-panel h3 {
+    color: #ffeaac;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.weapons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.weapon-card {
+    background: #4a3920;
+    border: 2px solid #c9a03d;
+    border-radius: 1rem;
+    padding: 0.7rem 1.2rem;
+    min-width: 160px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.weapon-card:hover {
+    transform: translateY(-3px);
+    background: #5e4a2c;
+}
+
+.weapon-card.active {
+    background: #e0a82b;
+    border-color: #ffdd88;
+    box-shadow: 0 0 12px gold;
+}
+
+.weapon-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.weapon-name {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #f9e7b3;
+}
+
+.weapon-price {
+    color: #ffd966;
+    font-size: 0.85rem;
+    margin: 4px 0;
+}
+
+.weapon-stats {
+    font-size: 0.75rem;
+    color: #ffaa88;
+}
+
+.weapon-card.active .weapon-name {
+    color: #2a3a0a;
+}
+
+.shop-note {
+    text-align: center;
+    color: #e6cf8b;
+    font-size: 0.85rem;
+    background: #2c3e24;
+    padding: 0.5rem;
+    border-radius: 1rem;
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-card {
+    background: #2a3d21;
+    padding: 1rem;
+    border-radius: 1rem;
+    text-align: center;
+    color: #f8f0cf;
+    border: 1px solid #a3915a;
+}
+
+.info-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-card h4 {
+    margin-bottom: 0.5rem;
+    color: #ffde9e;
+}
+
+.info-card p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.game-footer {
+    text-align: center;
+    padding: 1rem;
+    background: #1a2a15;
+    border-radius: 1rem;
+    color: #bba86b;
+    font-size: 0.8rem;
+}
+
+.footer-link {
+    color: #e0b354;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .game-wrapper {
+        padding: 12px;
+    }
+    
+    .stat {
+        font-size: 0.85rem;
+    }
+    
+    .weapon-card {
+        min-width: 130px;
+        padding: 0.5rem;
+    }
+    
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.game-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e2f18;
+    color: #ffeaac;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-weight: bold;
+    z-index: 1000;
+    animation: toastFade 2s ease forwards;
+    font-family: monospace;
+    border-left: 4px solid #ffb347;
+    pointer-events: none;
+}
+
+@keyframes toastFade {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    15% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    85% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+        visibility: hidden;
+    }
+}

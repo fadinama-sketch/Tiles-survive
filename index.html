@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>HayGuard: Сбор сена касанием | Автоматические пушки + Дверь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Верхняя панель -->
+        <div class="game-header">
+            <div class="logo">
+                <span>🏰🌾🔫</span>
+                <span>HAYGUARD: СЕНО КАСАНИЕМ</span>
+            </div>
+            <div class="game-nav">
+                <a href="#game">⚔️ Играть</a>
+                <a href="#shop">🛒 Магазин</a>
+                <a href="#info">📖 Инфо</a>
+            </div>
+        </div>
+
+        <!-- Основной игровой блок -->
+        <div class="game-content" id="game">
+            <canvas id="gameCanvas" width="1300" height="650"></canvas>
+            
+            <!-- Панель ресурсов (поверх канваса) -->
+            <div class="stats-overlay">
+                <div class="stat">
+                    <span class="stat-icon">💰</span>
+                    <span id="coinValue">350</span>
+                    <span>монет</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🌾</span>
+                    <span id="hayValue">0</span>
+                    <span>сена</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">💀</span>
+                    <span id="killValue">0</span>
+                    <span>убито</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🔫</span>
+                    <span id="activeWeaponDisplay">Стандарт</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Магазин пушек -->
+        <div class="shop-panel" id="shop">
+            <h3>🏰 СТАЦИОНАРНЫЕ ПУШКИ (автострельба)</h3>
+            <div class="weapons-container" id="weaponsShop"></div>
+            <div class="shop-note">
+                💡 Пушки на заборе стреляют автоматически!<br>
+                🌾 СЕНО собирается КАСАНИЕМ игрока — просто подойдите к нему!<br>
+                🚪 Дверь пропускает только вас — зомби не пройдут.
+            </div>
+        </div>
+
+        <!-- Информационные карточки -->
+        <div class="info-cards" id="info">
+            <div class="info-card">
+                <div class="info-icon">🚪</div>
+                <h4>Дверь для героя</h4>
+                <p>Вы проходите через дверь в заборе. Зомби НЕ могут! Вы в безопасности за забором.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔫</div>
+                <h4>Стационарные пушки</h4>
+                <p>Пушки закреплены на заборе и автоматически стреляют по зомби. Покупайте улучшения!</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🔄</div>
+                <h4>Бесконечные зомби</h4>
+                <p>Зомби постоянно появляются (3-4 на поле). Фармите монеты и прокачивайте арсенал!</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">🌾</div>
+                <h4>Сбор касанием</h4>
+                <p>Просто ПОДОЙДИТЕ к сену — оно соберётся автоматически! Больше никаких кликов!</p>
+            </div>
+        </div>
+
+        <!-- Подвал -->
+        <div class="game-footer">
+            <p>🏆 Неуязвимый режим | Сбор сена касанием | Стационарные пушки | Дверь только для игрока</p>
+            <p><a href="#game" class="footer-link">Наверх</a> | <a href="#" class="footer-link">Скачать игру</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
